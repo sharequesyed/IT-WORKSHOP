@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Countdown Timer</title>
+
+<script>
+function validateForm(form) {
+
+    var name = form.name.value.trim();
+    var email = form.email.value.trim();
+    var feedback = form.feedback.value.trim();
+
+    // Name validation (min 8 characters)
+    if (name.length < 8) {
+        alert("Name must be at least 8 characters long!");
+        return false;
+    }
+
+    // Email validation
+    if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+        alert("Please enter a valid email address!");
+        return false;
+    }
+
+    // Feedback validation
+    if (feedback.length == 0) {
+        alert("Feedback cannot be empty!");
+        return false;
+    }
+
+    alert("Feedback submitted successfully!");
+
+    form.reset();
+    return false; // prevent page reload
+}
+</script>
+
+</head>
+
+<body bgcolor="lightcyan">
+
+<center>
+
+<h1><font color="darkblue">Countdown Timer</font></h1>
+
+<p>Set your time and start the countdown</p>
+
+<hr>
+
+<h2><font color="red">00 : 10 : 00</font></h2>
+
+<p>Hours : Minutes : Seconds</p>
+
+<br>
+
+<table border="2" cellpadding="10" bgcolor="white">
+
+<tr bgcolor="lightyellow">
+<th>Timer Setting</th>
+<th>Value</th>
+</tr>
+
+<tr>
+<td>Hours</td>
+<td>00</td>
+</tr>
+
+<tr>
+<td>Minutes</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>Seconds</td>
+<td>00</td>
+</tr>
+
+</table>
+
+<br><br>
+
+<table border="1" cellpadding="12" bgcolor="lightgrey">
+
+<tr>
+<td><button>Start</button></td>
+<td><button>Stop</button></td>
+<td><button>Reset</button></td>
+</tr>
+
+</table>
+
+<br><br>
+
+<p><font color="green">Use this timer to manage your study time!</font></p>
+
+</center>
+
+<hr>
+
+<!-- CONTACT US -->
+<h2>Contact Us</h2>
+<p>Email: itsyoboy@shareque.com</p>
+<p>Phone: +91 9876543210</p>
+
+<hr>
+
+<!-- FEEDBACK FORM -->
+<h2>Feedback Form</h2>
+
+<form name="feedbackForm" onsubmit="return validateForm(this);">
+
+<table border="1" cellpadding="10" bgcolor="lightyellow">
+
+<tr>
+<td>Name:</td>
+<td><input type="text" name="name"></td>
+</tr>
+
+<tr>
+<td>Email:</td>
+<td><input type="text" name="email"></td>
+</tr>
+
+<tr>
+<td>Feedback:</td>
+<td><textarea name="feedback" rows="4" cols="30"></textarea></td>
+</tr>
+
+<tr>
+<td colspan="2" align="center">
+<input type="submit" value="Submit">
+</td>
+</tr>
+
+</table>
+
+</form>
+
+</body>
+
+</html>
